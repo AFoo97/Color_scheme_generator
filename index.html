@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Scheme Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="app-title">
+      <header class="toolbar">
+        <div class="title-group">
+          <p class="eyebrow">The Color API</p>
+          <h1 id="app-title">Color Scheme Generator</h1>
+        </div>
+
+        <form id="scheme-form" class="controls">
+          <label class="color-picker" aria-label="Seed color">
+            <input id="seed-color" type="color" value="#F55A5A" />
+          </label>
+
+          <label class="select-wrap">
+            <span class="sr-only">Color scheme mode</span>
+            <select id="scheme-mode" name="mode">
+              <option value="monochrome">Monochrome</option>
+              <option value="monochrome-dark">Monochrome Dark</option>
+              <option value="monochrome-light">Monochrome Light</option>
+              <option value="analogic" selected>Analogic</option>
+              <option value="complement">Complement</option>
+              <option value="analogic-complement">Analogic Complement</option>
+              <option value="triad">Triad</option>
+              <option value="quad">Quad</option>
+            </select>
+          </label>
+
+          <button id="generate-button" type="submit">Get color scheme</button>
+        </form>
+      </header>
+
+      <section class="palette" aria-label="Generated color palette">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="swatches" class="swatches"></div>
+      </section>
+    </main>
+
+    <template id="swatch-template">
+      <article class="swatch-card">
+        <button class="swatch-color" type="button"></button>
+        <footer class="swatch-meta">
+          <button class="hex-button" type="button"></button>
+          <span class="color-name"></span>
+        </footer>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
